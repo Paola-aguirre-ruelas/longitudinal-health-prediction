@@ -1,0 +1,7 @@
+item,text
+decision,SUPERIOR_TO_ZERO
+statement of the plan,Adding history improved the Brier score (upper 95% limit below zero).
+Monte Carlo guard,stable
+reference 0.002 (descriptive only),The whole interval lies beyond the descriptive reference of -delta.
+estimate outside its interval,no
+claims,no claim of equivalence and no claim of an improvement of at least the reference

@@ -1,0 +1,9 @@
+endpoint,partition,women,pairs,events,event_pct
+B (primary),development,1795,8980,1695,18.9
+B (primary),evaluation,795,4015,765,19.1
+A,development,2005,13510,4730,35.0
+A,evaluation,875,6010,2090,34.8
+Persistence,development,1300,4530,3035,67.0
+Persistence,evaluation,575,1995,1325,66.4
+First observed onset,development,1245,5790,630,10.9
+First observed onset,evaluation,540,2545,295,11.6

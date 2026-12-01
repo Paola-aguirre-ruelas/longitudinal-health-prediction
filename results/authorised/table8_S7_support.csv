@@ -1,0 +1,7 @@
+item,text
+"observation probability: 1st percentile, 5th percentile, median",0.78 | 0.83 | 0.91
+share of the risk set below 0.05,under 1 %
+mean weight,mean 1.00
+truncation limits (learned in development),0.94 to 1.15
+share of weights truncated,2 %
+"Kish size, nearest 100 (describes weights, not women)",about 4000
