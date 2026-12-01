@@ -1,60 +1,50 @@
-# Beyond the Current State: The Predictive Value of Longitudinal Symptom History in Midlife Women
+# Beyond the Current State: Does Symptom History Improve Prediction of Frequent Nocturnal Awakenings in Midlife Women?
 
-Paola Aguirre Ruelas
+*Development and internal validation of prediction models in the Study of Women's Health Across the Nation (SWAN)*
 
-*Independent research project. Not peer reviewed or externally replicated.*
+Paola Aguirre Ruelas · Study completed November 2026
 
+*Independent research project. Not peer reviewed. Not externally replicated.*
 
-## Research question
+**[Read the scientific report (PDF)](report.pdf)**
 
-Two people can look the same today and have different pasts. **Does a person's symptom history improve the prediction of their next state, once the current state is known?** The model system is frequent nocturnal awakenings (three or more nights a week) in the Study of Women's Health Across the Nation (SWAN), in women who are *below* that threshold at the time of prediction.
+## Research question and principal finding
 
-## Key finding
+Does an individual's symptom history contain predictive information beyond their measured current state?
 
-The primary task is the **next observed adjacent visit, recurrences included, with at least one earlier admissible answer**. It is not first-ever onset, and the horizon is not fixed: the interval to the next numbered visit varies and exceeds 14 days.
+In midlife women below the threshold for frequent nocturnal awakenings, incorporating two historical symptom summaries reduced out-of-sample Brier loss by 6.6% (ΔBrier −0.0095; 95% CI −0.0129 to −0.0062).
 
-Evaluation in about 795 women and 4,015 visit pairs:
+The measured present, as modelled, did not exhaust the predictive information contained in the past. Whether that information reflects persistent individual susceptibility, measurement error, incomplete contemporary-state representations or temporal dynamics remains an open scientific question.
 
-| | M1 | M2 | Difference (95% interval) | Status |
-| --- | ---: | ---: | --- | --- |
-| **Brier score** | 0.144 | 0.134 | **−0.0095 (−0.0129 to −0.0062)**, −6.6 % | **Confirmatory.** Superior to zero by the prespecified rule |
-| C-statistic | 0.681 | 0.742 | 0.061 (0.045 to 0.078) | Exploratory |
-| Calibration slope | 0.90 | 0.94 | not compared | Exploratory |
+![Paired Brier differences](figures/editorial/figure2_forest.png)
 
-![Forest plot](figures/figure2_forest.png)
+Only the primary contrast is confirmatory; other contrasts are exploratory. First observed onset was inconclusive. S1 and the primary result agree at the released precision.
 
-One contrast is confirmatory. The other rows of the figure are exploratory. The full-procedure bootstrap interval in the report is descriptive: it is a second description of uncertainty and not a second confirmation. The strict-index analysis (S1) and the primary result agree at the released precision.
+## Study design
 
-First observed onset was inconclusive, which is not evidence that history does not help. 
+SWAN baseline through visit 10; approximately 1,795 development women (8,980 visit pairs) and 795 evaluation women (4,015 pairs). Counts rounded to the nearest five. The primary task predicts frequent nocturnal awakenings at the next observed adjacent visit among women currently below the threshold, with at least one earlier admissible answer. Recurrences are included; the horizon is variable and exceeds 14 days.
 
-## Design in one figure
+M1 uses current measurements; M2 adds the latest earlier awakening level and the proportion of previous reports above the threshold. Both are prespecified additive logistic models, evaluated on identical rows in participants not used for development. The primary estimand is the pair-weighted Brier difference with participant-cluster bootstrap uncertainty.
 
-![Design](figures/figure1_design.png)
+![Design](figures/editorial/figure1_design.png)
 
-- **M1:** current state at visit *t* (13 terms). **M2:** M1 plus two summaries of earlier answers to the same item.
-- Questions, models, estimand and decision rule were fixed before any model was fitted to SWAN. Women used for learning and for evaluation are disjoint. The evaluation partition was scored once.
-- **Estimand:** Brier(M2) − Brier(M1) per visit pair, with a bootstrap that resamples women.
+## Predictive performance
 
-## Calibration — exploratory analysis
+| Measure | M1 | M2 | Difference (95% CI) |
+|---|---:|---:|---|
+| Brier score (confirmatory) | 0.144 | 0.134 | −0.0095 (−0.0129 to −0.0062) |
+| AUROC (exploratory) | 0.681 | 0.742 | 0.061 (0.045–0.078) |
+| Calibration slope (exploratory) | 0.90 | 0.94 | Not tested |
 
-![Calibration](figures/figure3_calibration.png)
+![Calibration](figures/editorial/figure3_calibration.png)
 
-## Contribution
+Exploratory predictions spanned a wider probability range with history. Equal weighting of women rather than pairs yielded a relative reduction of 13.5%, under a different estimand. First observed onset was inconclusive; endpoint populations and models differ. Neither individual benefit, a biological mechanism nor clinical utility was established.
 
-An empirical quantity with its limits: **how much** two simple history summaries improved out-of-sample probabilistic prediction beyond one specified current-state model, in an evaluation fixed in advance. Our targeted literature review found no direct precedent combining this below-threshold task, an explicit history-versus-current contrast and paired person-disjoint evaluation. Literature access was incomplete, so **no priority is claimed** ([unresolved precedents](REFERENCES.md#unresolved-precedents)).
+## Scientific context
 
-## What this does not show
+The project complements SWAN trajectory research [2, 15] and previous work on the incremental predictive value of repeated measurements [19, 1]. It examines a specific historical representation relative to a specified current-state model, not the intrinsic value of history. Internal validation, incomplete reporting of prespecified sensitivity and subgroup analyses, and uncertainty about the mechanisms limit interpretation. No priority claim is made.
 
-- **The intrinsic informational value of longitudinal history.** The contrast is incremental performance between two specified models. Another current-state model or another history representation could give a different contrast.
-- **Benefit or stability for an individual.** An average improvement over visit pairs does not establish either.
-- **Why** history helps. Stable susceptibility, repeated measurement of a noisy state, a limited current-state model and temporal dependence are all possible, and this design cannot separate them.
-- A trajectory or biological mechanism. Order beyond the latest answer is not used; menopausal stage, estradiol and FSH are in no model.
-- Transport beyond SWAN, or clinical usefulness. Validation is internal.
-- A complete release. Two of eight sensitivity analyses, the subgroups and the scaled Brier score are withheld.
-
-More: [LIMITATIONS.md](LIMITATIONS.md).
-
-## Run the synthetic demonstration
+## Reproducibility
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
@@ -62,30 +52,19 @@ python demo/run_demo.py
 python -m unittest discover -s tests -v
 ```
 
-It runs the whole method (index, pairs, partition, imputation, M1 and M2, paired estimand, bootstrap) on **artificial data** in seconds. Its numbers are arbitrary, are written only to `demo/output/`, and are **not SWAN findings**.
+The demonstration uses artificial data only. The repository provides analytical methods and selected aggregate results; it cannot reproduce the empirical SWAN results from the original source files.
 
-**This repository cannot reproduce the SWAN results from the original source files.** Raw-file harmonisation, the study salts, the fitted objects and the empirical runner are not included ([details](DATA_AVAILABILITY.md)).
+- [Supplementary methods](METHODS.md)
+- [Scientific references](REFERENCES.md)
+- [SWAN data citations](DATA_SOURCES.md)
+- [Data availability and code provenance](DATA_AVAILABILITY.md)
 
-## Where things are
+## Author contributions and AI assistance
 
-| | |
-| --- | --- |
-| [SCIENTIFIC_REPORT.md](SCIENTIFIC_REPORT.md) | Scientific report and figures |
-| [METHODS.md](METHODS.md) | Full specification, amendments, implementation departures |
-| [LIMITATIONS.md](LIMITATIONS.md) · [REFERENCES.md](REFERENCES.md) | Limits; verified literature and unresolved precedents |
-| [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) | Data availability and reproducibility |
-| `src/lhp/` · [CODE_PROVENANCE.md](CODE_PROVENANCE.md) | Method code and its relation to the code that was run |
-| `demo/` · `tests/` | Artificial-data demonstration; tests |
-| `results/authorised/` · `figures/` | Protected aggregate tables; figures drawn from them only |
+All participant-level statistical computations were performed locally using Python. No participant-level records, participant identifiers, or individual predictions were transmitted to external AI services.
 
-## Author Contributions and AI Assistance
-
-All participant-level statistical computations were performed locally using Python by the author. No participant-level records, participant identifiers, or individual predictions were transmitted to external AI services.
-
-Generative AI tools were used under the author's supervision to assist with code review, drafting technical documentation, and language editing. The author directed the research, made all analytical decisions, and retains full responsibility for the interpretation and conclusions.
+Generative AI tools were used by the author to assist with code implementation, statistical calculations, documentation formatting, and language editing. The author designed and executed the research, made all analytical decisions, and retains full responsibility for the scientific report, interpretation, and conclusions.
 
 ## Licence
 
-The original code is licensed under the MIT License.
-This licence does not cover SWAN data, third-party materials,
-the scientific report, empirical results or figures.
+The original code is licensed under the MIT License. This licence does not cover SWAN data, third-party materials, the scientific report, empirical results or figures.

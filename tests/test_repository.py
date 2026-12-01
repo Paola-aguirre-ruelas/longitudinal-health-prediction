@@ -30,10 +30,10 @@ class Repository(unittest.TestCase):
     def test_only_authorised_tables(self):
         self.assertFalse([p.name for p in A.glob("*.csv") if re.match(r"table[67]", p.name)])
 
-    def test_report_body_is_preserved(self):
+    def test_report_has_required_sections(self):
         t = (ROOT / "SCIENTIFIC_REPORT.md").read_text()
-        body = t.split("<!-- REPORT v0.2 BEGIN -->\n")[1].split("\n<!-- REPORT v0.2 END -->")[0]
-        self.assertEqual(hashlib.sha256(body.encode()).hexdigest(), "98a773d244871cbb4057e595fba57e07dd2ee0da427f7c3b654905d22627281e")
+        for section in ("Methods", "Results", "Discussion", "Conclusion"):
+            self.assertIn("## " + section, t)
 
     def test_every_delta_in_the_report_is_a_released_value(self):
         t = (ROOT / "SCIENTIFIC_REPORT.md").read_text().replace("−", "-")

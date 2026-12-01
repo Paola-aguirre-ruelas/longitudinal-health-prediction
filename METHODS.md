@@ -1,23 +1,22 @@
-# Methods
+# Supplementary Methods
 
 
 Specification of the study design and analytical methods. It holds no results. References in square brackets are in [REFERENCES.md](REFERENCES.md).
 
-**Where the main methods come from:** Brier score [M1, M2]; chained equations [M3, M4] and the Gelman–Rubin statistic [M5]; restricted cubic splines [M6]; resampling of clusters [M7]; calibration [M8, M9, M10]; sample-size criteria [M11]; CES-D [M12]; reporting [M13, M14, R47].
 
 ## Design and data source
 
-This was a longitudinal prediction study with participant-disjoint development and evaluation partitions and a single prespecified evaluation. We used public-use files of the Study of Women's Health Across the Nation (SWAN), baseline and follow-up visits 1 to 10 (ICPSR studies 28762, 29221, 29401, 29701, 30142, 30501, 31181, 31901, 32122, 32721 and 32961), linked by participant identifier. Each file was checked against the MD5 value in its ICPSR manifest before every run. Data were processed on one local machine. Dataset versions and access dates are provided in REFERENCES.md. The analysis plan was not publicly registered.
+This was a longitudinal prediction study with participant-disjoint development and evaluation partitions and a single prespecified evaluation. We used public-use files of the Study of Women's Health Across the Nation (SWAN), baseline and follow-up visits 1 to 10 (ICPSR studies 28762, 29221, 29401, 29701, 30142, 30501, 31181, 31901, 32122, 32721 and 32961), linked by participant identifier. Data were processed on one local machine. Dataset versions and citation details are provided in DATA_SOURCES.md. The analysis plan was not publicly registered.
 
 The unit of analysis was a pair of adjacent numbered visits (t, t+1), with t from 0 to 9. A skipped visit was never bridged. A woman could contribute several pairs.
 
 ## Question, prespecification and amendments
 
-The primary question was whether longitudinal individual sleep-symptom history improves the prediction of next-visit frequent nocturnal awakenings beyond a strong current-state benchmark. The statistical analysis plan was fixed before any predictive model was fitted to SWAN data. The PI approved it on 24 November 2026 and signed the freeze documents on 26 November 2026. Model code and constants were bound to the plan by SHA-256.
+The primary question was whether longitudinal individual sleep-symptom history improves the prediction of next-visit frequent nocturnal awakenings beyond a strong current-state benchmark. The statistical analysis plan was fixed before any predictive model was fitted to SWAN data. The primary plan was approved on 24 November and fixed on 26 November 2026. 
 
 Two amendments were adopted on 29 November 2026, before the evaluation. A1 set reporting rules for the secondary measures (when a resample counts as degenerate, when an interval is withheld, ordinary log-loss without clipping). A2 separated the computation of results from their preparation for release. Neither changed the question, the endpoint, the partition, the models, the primary estimand, its interval or its decision rule. Their texts were prepared on 27 November 2026, after the development run, and state that no development result prompted them.
 
-Descriptive counts of the evaluation partition (women, pairs, events, missingness, strata) had been tabulated during planning and are listed in an access register of the plan. No prediction had been computed on that partition before the single evaluation.
+Descriptive counts of the evaluation partition (women, pairs, events, missingness, strata) had been tabulated during planning . No prediction had been computed on that partition before the single evaluation.
 
 ## Prediction index and eligibility
 
@@ -66,7 +65,7 @@ Convergence was judged by the Gelman–Rubin statistic over the second half of t
 
 ## Development
 
-Nine procedures were learned in one run on 26 November 2026: primary, S1, S6, S8, S10, the S7 observation model, and the three secondary endpoints. All were usable and none failed. The permitted imputation rerun (20 sweeps) was used by S1, by endpoint A and by one cross-validation fold; each then met the criterion, and the primary procedure met it at 10 sweeps. Five-fold cross-validation grouped by woman, inside development, was used as a diagnostic of the specification. The PI then declared the procedures locked, with their files bound by SHA-256. Nothing was refitted for the primary analysis afterwards.
+Nine procedures were learned in one run on 26 November 2026: primary, S1, S6, S8, S10, the S7 observation model, and the three secondary endpoints. All were usable and none failed. The permitted imputation rerun (20 sweeps) was used by S1, by endpoint A and by one cross-validation fold; each then met the criterion, and the primary procedure met it at 10 sweeps. Five-fold cross-validation grouped by woman, inside development, was used as a diagnostic of the specification. The primary fitted procedures were not refitted for the held-out evaluation.
 
 ## Primary estimand and inference (confirmatory)
 
@@ -102,7 +101,7 @@ Secondary measures for the primary endpoint were the C-statistic of each model a
 
 ## Execution of the evaluation
 
-The held-out partition was evaluated once, after the primary analysis was fixed. Any subsequent analysis is post hoc.
+The held-out predictive evaluation was conducted once, after the primary analysis was fixed. Subsequent descriptions of released values do not constitute new confirmatory analyses.
 
 ## Departures and clarifications to be reported
 
@@ -114,7 +113,7 @@ The held-out partition was evaluated once, after the primary analysis was fixed.
 
 ## Disclosure protection
 
-Released counts of evaluation results follow the project's rule: 0 is shown, 1 to 9 appears as `<10`, and larger counts are rounded to the nearest 5. Result tables were defined before any value was consulted for export and passed a schema check, a scanner of the frozen package and a joint check of cumulative disclosure risk against earlier releases. The checks are arithmetic and are not a proof of anonymity.
+Released counts of evaluation results follow the project's rule: 0 is shown, 1 to 9 appears as `<10`, and larger counts are rounded to the nearest 5. Only selected aggregate outputs are reported; disclosure checks do not prove anonymity.
 
 ## Software and roles
 
@@ -122,23 +121,8 @@ Analyses used Python, NumPy, pandas and SciPy. See requirements.txt for dependen
 
 ## Deviations between the study and the code in this repository
 
-The code here is extracted from the code that was run, with a short list of edits, plus input safeguards added on 1 December 2026 that were **not** in the code that was run ([CODE_PROVENANCE.md](CODE_PROVENANCE.md)). The raw-file ingestion and cleaning layer, the access-control layer, the single-use evaluation runner and the study salts are not included. The code therefore documents and demonstrates the method. **The released repository cannot reproduce the empirical SWAN results from the original source files.**
+The code here is extracted from the code that was run, with a short list of edits, plus input safeguards added on 1 December 2026 that were **not** in the code that was run ([DATA_AVAILABILITY.md](DATA_AVAILABILITY.md)). The raw-file ingestion and cleaning layer, the access-control layer, the single-use evaluation runner and the study salts are not included. The code therefore documents and demonstrates the method. **The released repository cannot reproduce the empirical SWAN results from the original source files.**
 
-## Amendments and status
+## Additional methodological limitations
 
-| Item | Date | Content | Effect on the primary analysis |
-| --- | --- | --- | --- |
-| Plan v0.2-R2 | approved 24 November 2026, freeze documents signed 26 November 2026 | Question, endpoint, partition, models, estimand, rule | Defines it |
-| A1 | texts 27 November, adopted 29 November 2026 | Reporting rules for secondary measures: per-quantity degeneracy, withheld intervals, log-loss without clipping | None |
-| A2 | texts 27 November, adopted 29 November 2026 | Separates computing results from preparing their release; names the data custodian | None |
-| PI consolidated decision | 29 November 2026, before the evaluation | Resample numbers the plan did not state; pooled C-statistic; curve; further S5 row; corrective helpers | None |
-
-Both amendments were drafted after development performance was known locally (see [LIMITATIONS.md](LIMITATIONS.md), 8).
-
-## Research declarations
-
-**Funding:** This research was self-funded and received no external funding.
-
-**Conflicts of interest:** The author declares no competing interests.
-
-**Ethics:** This study involved secondary analysis of existing public-use SWAN datasets. No separate ethics committee review was obtained.
+The public files do not establish the operational closing date of a visit or subsequent corrections. Reported hormone therapy covers the harmonised agents, not every possible hormone treatment. CES-D is prorated under the study-specific rule. The effect of imputation convergence values near the threshold was not examined. Observation weighting relies on unverifiable assumptions. The 500-replicate full-procedure bootstrap has limited tail precision. Agreement among exploratory analyses is not independent replication because they share participants and, in some cases, predictions. Calibration is assessed in the source cohort only. The synthetic demonstration contains a stable component by construction and is not evidence for any mechanism. See the manuscript for the remaining scientific limitations.

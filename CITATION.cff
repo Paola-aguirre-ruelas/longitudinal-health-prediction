@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you refer to this research, please cite the author and title."
+title: "Beyond the Current State: Does Symptom History Improve Prediction of Frequent Nocturnal Awakenings in Midlife Women?"
+authors:
+  - family-names: "Aguirre Ruelas"
+    given-names: "Paola"
+url: "https://github.com/Paola-aguirre-ruelas/longitudinal-health-prediction"
