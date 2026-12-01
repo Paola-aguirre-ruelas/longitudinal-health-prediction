@@ -4,17 +4,11 @@ Paola Aguirre Ruelas
 
 *Independent research project. Not peer reviewed or externally replicated.*
 
+**[Read the full scientific report (PDF)](report.pdf)**
+
 ## Research question
 
 Two people can look the same today and have different pasts. **Does a person's symptom history improve the prediction of their next state, once the current state is known?** The model system is frequent nocturnal awakenings (three or more nights a week) in the Study of Women's Health Across the Nation (SWAN), in women who are *below* that threshold at the time of prediction.
-
-## Design in one figure
-
-![Design](figures/figure1_design.png)
-
-- **M1:** current state at visit *t* (13 terms). **M2:** M1 plus two summaries of earlier answers to the same item.
-- Questions, models, estimand and decision rule were fixed before any model was fitted to SWAN. Women used for learning and for evaluation are disjoint. The evaluation partition was scored once.
-- **Estimand:** Brier(M2) − Brier(M1) per visit pair, with a bootstrap that resamples women.
 
 ## Key finding
 
@@ -32,7 +26,19 @@ Evaluation in about 795 women and 4,015 visit pairs:
 
 One contrast is confirmatory. The other rows of the figure are exploratory. The full-procedure bootstrap interval in the report is descriptive: it is a second description of uncertainty and not a second confirmation. The strict-index analysis (S1) and the primary result agree at the released precision.
 
-First observed onset was inconclusive, which is not evidence that history does not help. Calibration: [figure 3](figures/figure3_calibration.png).
+First observed onset was inconclusive, which is not evidence that history does not help. 
+
+## Design in one figure
+
+![Design](figures/figure1_design.png)
+
+- **M1:** current state at visit *t* (13 terms). **M2:** M1 plus two summaries of earlier answers to the same item.
+- Questions, models, estimand and decision rule were fixed before any model was fitted to SWAN. Women used for learning and for evaluation are disjoint. The evaluation partition was scored once.
+- **Estimand:** Brier(M2) − Brier(M1) per visit pair, with a bootstrap that resamples women.
+
+## Calibration — exploratory analysis
+
+![Calibration](figures/figure3_calibration.png)
 
 ## Contribution
 
