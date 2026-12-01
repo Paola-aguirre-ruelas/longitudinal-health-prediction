@@ -4,7 +4,6 @@ Paola Aguirre Ruelas
 
 *Independent research project. Not peer reviewed or externally replicated.*
 
-**[Read the full scientific report (PDF)](report.pdf)**
 
 ## Research question
 
